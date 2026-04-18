@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Envelope Reveal</title>
+
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f2f2f2;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* ✅ Bigger + responsive container */
+    .container {
+      position: relative;
+      width: 60vw;
+      max-width: 600px;
+      height: 40vw;
+      max-height: 400px;
+      cursor: pointer;
+    }
+
+    .envelope {
+      width: 100%;
+      height: 100%;
+      background: #ff6b6b;
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .flap {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #ff8787;
+      clip-path: polygon(0 0, 100% 0, 50% 55%);
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 2;
+    }
+
+    .letter {
+      position: absolute;
+      width: 90%;
+      height: 90%;
+      background: white;
+      top: 5%;
+      left: 5%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform: translateY(100%);
+      transition: transform 0.6s ease;
+      z-index: 1;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .letter img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 8px;
+    }
+
+    .container.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .container.open .letter {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container" onclick="openEnvelope(this)">
+  <div class="envelope">
+    <div class="flap"></div>
+
+    <div class="letter">
+      <!-- ✅ Your image -->
+      <img src="https://i.ibb.co/XkvLFncP/Illustration3.png" alt="Illustration3">
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function openEnvelope(el) {
+    el.classList.toggle("open");
+  }
+</script>
+
+</body>
+</html>
